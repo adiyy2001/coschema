@@ -16,7 +16,7 @@ The GIF is the `/demo` page: there are two editors, each sitting behind its own 
 
 Diagram editors are my day job. I work on a tool that generates single-line diagrams of high-voltage electrical substations, with Angular and diagram rendering on the front end and Java and Quarkus on the back end. In real teams, several people edit the same diagram at the same time.
 
-I wanted to build the hard parts of collaboration: keeping a graph valid when two people change it at once, undoing only your own edits and merging offline work cleanly. The editor also works from the keyboard and announces remote changes to screen readers, which collaborative canvases rarely do.
+I wanted to build the hard parts of collaboration: keeping a graph valid when two people change it at once, undoing only your own edits and merging offline work cleanly. The editor also works from the keyboard and announces remote changes to screen readers, which collaborative canvases rarely do. To avoid debating what happens when edits collide, I wrote a seeded simulator that breaks the network on purpose and prints the seed of any failed run, so I can replay it exactly.
 
 ## What is hard about it
 
