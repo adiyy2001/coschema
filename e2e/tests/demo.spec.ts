@@ -1,5 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { dragIn, expectDemoReady, pane, positionsIn, setRange } from '../support/demo';
+import {
+  dragIn,
+  expectConverged,
+  expectDemoReady,
+  pane,
+  positionsIn,
+  setRange,
+} from '../support/demo';
 
 async function openDemo(page: Page, query = ''): Promise<void> {
   await page.goto(`/demo${query}`);
@@ -13,9 +20,7 @@ test.describe('demo page @demo', () => {
     await openDemo(page);
     await expect(page).toHaveTitle('Live demo | coschema');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Live collaboration demo');
-    await expect
-      .poll(() => positionsIn(pane(page, 'Ada')))
-      .toEqual(await positionsIn(pane(page, 'Bruno')));
+    await expectConverged(pane(page, 'Ada'), pane(page, 'Bruno'), 5_000);
     await expect(pane(page, 'Ada').locator('[data-link-state]')).toHaveText('Online');
     await expect(pane(page, 'Ada').locator('[data-action="follow"]')).toContainText('Bruno');
     await page.screenshot({ path: testInfo.outputPath('demo.png'), fullPage: true });
@@ -57,12 +62,31 @@ test.describe('demo page @demo', () => {
     await expect(ada.locator('[data-connection][data-state="online"]')).toBeVisible({
       timeout: 20_000,
     });
-    await expect
-      .poll(async () => positionsIn(ada), { timeout: 20_000 })
-      .toEqual(await positionsIn(bruno));
-    await expect.poll(async () => positionsIn(bruno)).toEqual(await positionsIn(ada));
+    await expectConverged(ada, bruno);
     await expect(ada.locator('[data-pending]')).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath('demo-merged.png'), fullPage: true });
+  });
+
+  test('converges after an offline link when the reconnect is slow @demo', async ({ page }) => {
+    await openDemo(page);
+    const ada = pane(page, 'Ada');
+    const bruno = pane(page, 'Bruno');
+    await ada.locator('[data-link-offline]').check();
+    await expect(ada.locator('[data-link-state]')).toHaveText('Offline');
+    await dragIn(page, ada, 'intake', 96, 40);
+    await dragIn(page, bruno, 'pump-b', 0, 64);
+    await expect(ada.locator('[data-pending]')).toBeVisible();
+    const adaEdit = (await positionsIn(ada))['intake'];
+    const brunoEdit = (await positionsIn(bruno))['pump-b'];
+    await setRange(ada.locator('[data-latency]'), 1500);
+    await ada.locator('[data-link-offline]').uncheck();
+    await expect(ada.locator('[data-connection][data-state="online"]')).toBeVisible({
+      timeout: 20_000,
+    });
+    const merged = await expectConverged(ada, bruno);
+    expect(merged['intake']).toBe(adaEdit);
+    expect(merged['pump-b']).toBe(brunoEdit);
+    await expect(ada.locator('[data-pending]')).toHaveCount(0);
   });
 
   test('the sliders change how messages are delivered @demo @must-have', async ({ page }) => {
@@ -129,9 +153,7 @@ test.describe('demo page @demo', () => {
       ).toBeVisible();
       await expect(pane(page, name).locator('[data-node-id]')).toHaveCount(7);
     }
-    await expect
-      .poll(() => positionsIn(pane(page, 'Ada')))
-      .toEqual(await positionsIn(pane(page, 'Bruno')));
+    await expectConverged(pane(page, 'Ada'), pane(page, 'Bruno'), 5_000);
   });
 
   test('a preset applies to every link @demo', async ({ page }) => {

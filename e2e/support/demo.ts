@@ -49,3 +49,28 @@ export async function expectDemoReady(page: Page, paneCount = 2): Promise<void> 
     await expect(pane(page, name).locator('[data-node-id]')).toHaveCount(7);
   }
 }
+
+export async function expectConverged(
+  left: Locator,
+  right: Locator,
+  timeout = 20_000,
+): Promise<Record<string, string>> {
+  let converged: Record<string, string> = {};
+  await expect
+    .poll(
+      async () => {
+        const [leftPositions, rightPositions] = await Promise.all([
+          positionsIn(left),
+          positionsIn(right),
+        ]);
+        converged = leftPositions;
+        const ids = new Set([...Object.keys(leftPositions), ...Object.keys(rightPositions)]);
+        return [...ids]
+          .filter((id) => leftPositions[id] !== rightPositions[id])
+          .map((id) => `${id}: ${leftPositions[id] ?? '-'} vs ${rightPositions[id] ?? '-'}`);
+      },
+      { timeout },
+    )
+    .toEqual([]);
+  return converged;
+}
