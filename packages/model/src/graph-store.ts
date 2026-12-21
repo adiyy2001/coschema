@@ -49,8 +49,8 @@ function collectDirtyIds<T>(
   into: Set<string>,
 ): void {
   for (const event of events) {
-    if (event.target === root) {
-      for (const key of (event as Y.YMapEvent<unknown>).keys.keys()) into.add(key);
+    if (event instanceof Y.YMapEvent && event.target === root) {
+      for (const key of event.keys.keys()) into.add(key);
       continue;
     }
     const head = event.path[0];
