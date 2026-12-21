@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  yjs@13.6.33: b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5
+
 importers:
 
   .:
@@ -240,10 +243,10 @@ importers:
         version: 2.8.1
       y-indexeddb:
         specifier: 9.0.12
-        version: 9.0.12(yjs@13.6.33)
+        version: 9.0.12(yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5))
       yjs:
         specifier: 13.6.33
-        version: 13.6.33
+        version: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
     devDependencies:
       '@angular/build':
         specifier: 22.2.1
@@ -268,7 +271,7 @@ importers:
         version: 5.0.3(@types/node@24.19.1)(@vitest/coverage-v8@5.0.3)(jsdom@30.1.1)(vite@8.3.2(@types/node@24.19.1)(esbuild@0.28.2)(sass-embedded@1.104.1)(sass@1.104.1)(tsx@4.23.15))
       y-protocols:
         specifier: 1.0.7
-        version: 1.0.7(yjs@13.6.33)
+        version: 1.0.7(yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5))
 
   apps/server:
     dependencies:
@@ -292,7 +295,7 @@ importers:
         version: 8.23.0
       yjs:
         specifier: 13.6.33
-        version: 13.6.33
+        version: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
     devDependencies:
       '@types/pg':
         specifier: 8.23.1
@@ -317,7 +320,7 @@ importers:
         version: 8.23.1
       yjs:
         specifier: 13.6.33
-        version: 13.6.33
+        version: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
     devDependencies:
       '@playwright/test':
         specifier: 1.63.0
@@ -342,7 +345,7 @@ importers:
     dependencies:
       yjs:
         specifier: 13.6.33
-        version: 13.6.33
+        version: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
 
   packages/sim:
     dependencies:
@@ -357,10 +360,10 @@ importers:
         version: 4.10.2
       y-protocols:
         specifier: 1.0.7
-        version: 1.0.7(yjs@13.6.33)
+        version: 1.0.7(yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5))
       yjs:
         specifier: 13.6.33
-        version: 13.6.33
+        version: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
 
   packages/sync:
     dependencies:
@@ -372,10 +375,10 @@ importers:
         version: 0.2.119
       y-protocols:
         specifier: 1.0.7
-        version: 1.0.7(yjs@13.6.33)
+        version: 1.0.7(yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5))
       yjs:
         specifier: 13.6.33
-        version: 13.6.33
+        version: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
 
 packages:
 
@@ -5602,15 +5605,15 @@ snapshots:
 
   xxhash-wasm@1.1.0: {}
 
-  y-indexeddb@9.0.12(yjs@13.6.33):
+  y-indexeddb@9.0.12(yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)):
     dependencies:
       lib0: 0.2.119
-      yjs: 13.6.33
+      yjs: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
 
-  y-protocols@1.0.7(yjs@13.6.33):
+  y-protocols@1.0.7(yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)):
     dependencies:
       lib0: 0.2.119
-      yjs: 13.6.33
+      yjs: 13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5)
 
   y18n@5.0.8: {}
 
@@ -5634,7 +5637,7 @@ snapshots:
       y18n: 5.0.8
       yargs-parser: 22.0.0
 
-  yjs@13.6.33:
+  yjs@13.6.33(patch_hash=b9df9ed1479f0a9d5219c0f3d688247b0cc3230f380329d95a0c55b3d69354c5):
     dependencies:
       lib0: 0.2.119
 

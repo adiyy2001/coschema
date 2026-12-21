@@ -12,3 +12,6 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - eslint@10.12.0
+
+patchedDependencies:
+  yjs@13.6.33: patches/yjs@13.6.33.patch

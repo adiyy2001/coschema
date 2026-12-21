@@ -1,0 +1,354 @@
+{
+  "seed": 379257352,
+  "clients": 3,
+  "steps": [
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": "n0"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 150,
+        "y": 0,
+        "label": "n1"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 2,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 300,
+        "y": 0,
+        "label": "n2"
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 400
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "connect",
+        "source": 0,
+        "target": 1,
+        "sourcePort": 1,
+        "targetPort": 3
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "connect",
+        "source": 1,
+        "target": 2,
+        "sourcePort": 1,
+        "targetPort": 3
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 2,
+      "operation": {
+        "type": "connect",
+        "source": 2,
+        "target": 3,
+        "sourcePort": 1,
+        "targetPort": 3
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 400
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "move",
+        "node": 0,
+        "dx": 0,
+        "dy": 0
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 1500
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "undo"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "edit-label",
+        "node": 22,
+        "at": 0,
+        "remove": 1,
+        "insert": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "undo"
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 2
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "drag",
+        "node": 0,
+        "dx": 0,
+        "dy": 0,
+        "frames": 1
+      }
+    },
+    {
+      "kind": "network",
+      "client": 0,
+      "action": {
+        "type": "degrade",
+        "profile": "clean"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 2,
+      "operation": {
+        "type": "edit-label",
+        "node": 14,
+        "at": 4,
+        "remove": 0,
+        "insert": "a"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "style",
+        "node": 0,
+        "fill": "#ff0000"
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 0
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "move",
+        "node": 0,
+        "dx": 0,
+        "dy": 0
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "undo"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "undo"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "edit-label",
+        "node": 0,
+        "at": 0,
+        "remove": 0,
+        "insert": ""
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 8
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "style",
+        "node": 0,
+        "fill": "#ff0000"
+      }
+    },
+    {
+      "kind": "network",
+      "client": 0,
+      "action": {
+        "type": "degrade",
+        "profile": "clean"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "connect",
+        "source": 0,
+        "target": 0,
+        "sourcePort": 0,
+        "targetPort": 0
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "edit-label",
+        "node": 10,
+        "at": 0,
+        "remove": 2,
+        "insert": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 1,
+      "operation": {
+        "type": "undo"
+      }
+    },
+    {
+      "kind": "operation",
+      "client": 0,
+      "operation": {
+        "type": "create",
+        "nodeType": "rect",
+        "x": 0,
+        "y": 0,
+        "label": ""
+      }
+    },
+    {
+      "kind": "advance",
+      "ms": 0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+diff --git a/dist/yjs.cjs b/dist/yjs.cjs
+index a29f8ef1834d884d6650fde67c5541643f8a9d55..46c3a4a56bd25693711569cc83da98863d48eb07 100644
+--- a/dist/yjs.cjs
++++ b/dist/yjs.cjs
+@@ -9732,6 +9732,9 @@ const redoItem = (transaction, item, redoitems, itemsToDelete, ignoreRemoteMapCh
+       }
+       right = right.right;
+     }
++    if (left !== null && right === left) {
++      right = left.right;
++    }
+   } else {
+     right = null;
+     if (item.right && !ignoreRemoteMapChanges) {
+diff --git a/dist/yjs.mjs b/dist/yjs.mjs
+index bd77560daff905e0c1785080a1b2ca4c52425e2b..f6e27bbe29404dcda8aeb059f6b73a5a3fe68277 100644
+--- a/dist/yjs.mjs
++++ b/dist/yjs.mjs
+@@ -9695,6 +9695,9 @@ const redoItem = (transaction, item, redoitems, itemsToDelete, ignoreRemoteMapCh
+       }
+       right = right.right;
+     }
++    if (left !== null && right === left) {
++      right = left.right;
++    }
+   } else {
+     right = null;
+     if (item.right && !ignoreRemoteMapChanges) {
+diff --git a/src/structs/Item.js b/src/structs/Item.js
+index fca5827090ca1b0fd6fdff1b74d260308e6c9196..5101f1bb5f5cd4268aaba825f192cc1bec4ace7e 100644
+--- a/src/structs/Item.js
++++ b/src/structs/Item.js
+@@ -204,6 +204,9 @@ export const redoItem = (transaction, item, redoitems, itemsToDelete, ignoreRemo
+       }
+       right = right.right
+     }
++    if (left !== null && right === left) {
++      right = left.right
++    }
+   } else {
+     right = null
+     if (item.right && !ignoreRemoteMapChanges) {
